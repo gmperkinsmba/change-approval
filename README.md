@@ -19,7 +19,7 @@ python3.12 -m venv .desktop-venv
 
 The install step puts `Change Approval.app` in `~/Applications`. Open it in Finder. Close its window or choose **Quit** to stop the local server. The app bundle includes Python. Runtime data stays in `~/.local/share/review-before-action`; set `RBA_RUNTIME` before launching from a shell to use another folder. Moving the app to Trash leaves runtime data in place.
 
-The bundle uses ad-hoc signing. It has no Developer ID signature and is not notarized. macOS may ask you to approve opening it. The native app builds on macOS only.
+The bundle uses ad-hoc signing by default. It has no Developer ID signature and is not notarized. macOS may ask you to approve opening it. The native app builds on macOS only.
 
 To work on the native shell, activate `.desktop-venv` and run `.desktop-venv/bin/python desktop.py`.
 
@@ -67,3 +67,7 @@ The adapter changes only the local fake document database. It rejects URLs and S
 ## License
 
 Original code is available under the MIT License. There are no third-party runtime dependencies.
+
+## Keep macOS permissions across local builds
+
+To reuse a signing identity, save its 40-character certificate SHA-1 fingerprint in `~/.config/macos-app-signing/io.github.gmperkinsmba.review-before-action`. Use a code-signing identity in your Mac keychain. Keep the private key in Keychain. Run the usual build command. The first change of identity can require new privacy approvals. If the configured signature fails verification, the build stops.

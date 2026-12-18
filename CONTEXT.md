@@ -14,3 +14,7 @@ An action receipt records a rejection, an adapter success without readback, or a
 
 ## Local policy
 Prepare, approve, execute, and verify permissions are checked inside the engine. The settings screen changes the local demo policy; it does not authenticate users or establish identity.
+
+## Local signing
+
+The optional per-app certificate fingerprint selects the same Keychain identity on each Mac build. The bundle identifier stays fixed. Signing failures stop the build.
